@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>牟伯然 · 劳力士教授 | 金陵时计宗师典藏馆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Canvas: Mechanical Tourbillon + Jinling Gold Dust -->
+  <canvas id="chronos-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Gold Cursor -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Page Transition Luxury Curtain -->
+  <div id="page-curtain" class="page-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="curtain-crown">♛</div>
+      <div class="curtain-text" id="curtain-label">PROFESSOR ROLEX · 牟伯然</div>
+      <div class="curtain-line"></div>
+    </div>
+  </div>
+
+  <!-- Top Precision Header -->
+  <header class="top-nav">
+    <a href="#page-1" class="brand-lockup" data-page="1">
+      <div class="brand-emblem">
+        <img src="assets/rolex-crest.png" alt="劳力士教授徽章" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <span class="emblem-fallback">♛</span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">牟伯然 · 劳力士教授</span>
+        <span class="brand-sub">D.C ROLEX · JINLING CHRONOMETRY</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <button class="nav-pill active" data-page="1">
+        <span class="pill-num">01</span>
+        <span class="pill-label">序章 · 宗师档案</span>
+      </button>
+      <button class="nav-pill" data-page="2">
+        <span class="pill-num">02</span>
+        <span class="pill-label">格物 · 劳力士定律</span>
+      </button>
+      <button class="nav-pill" data-page="3">
+        <span class="pill-num">03</span>
+        <span class="pill-label">雅颂 · 金陵礼赞</span>
+      </button>
+    </nav>
+
+    <div class="nav-telemetry">
+      <div class="telemetry-dot"></div>
+      <div class="telemetry-info">
+        <span class="telemetry-city">NANJING · 32.06°N</span>
+        <span class="telemetry-clock" id="nanjing-clock">22:11:00.00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Page Exhibition Viewport -->
+  <main id="exhibition-stage" class="exhibition-stage">
+
+    <!-- ==================== PAGE 01: 宗师风范 · 序章 ==================== -->
+    <section id="page-1" class="page-view active" data-page-index="1" aria-label="第一页：宗师档案">
+      <div class="hero-backdrop">
+        <img src="assets/hero-horology.png" alt="金陵时计背景" class="hero-bg-img" />
+        <div class="hero-bg-scrim"></div>
+      </div>
+
+      <div class="page-container page-1-grid">
+        <!-- Left Column: Grand Typography & Title -->
+        <div class="hero-editorial">
+          <div class="eyebrow-badge reveal-item" style="--delay: 0.05s">
+            <span class="crown-icon">♛</span>
+            <span>SUPREME CHRONOMETER EDITION · 传世典藏人物志</span>
+          </div>
+
+          <h1 class="hero-title reveal-item" style="--delay: 0.14s">
+            <span class="title-pre">金陵风骨 · 时计宗师</span>
+            <span class="title-main">牟伯然</span>
+            <span class="title-honor">尊号：<em class="gold-shimmer">劳力士教授</em></span>
+          </h1>
+
+          <p class="hero-lead reveal-item" style="--delay: 0.24s">
+            执笔为剑，挥毫成章；以瑞士天文台之精准丈量天地，以六朝古都之气度润泽群伦。
+            群内尊称 <strong>D.C ROLEX</strong>，人如其名——经得起岁月走时，受得住众人仰望，是不可替代的定海神针与智慧灯塔。
+          </p>
+
+          <!-- Precision Metrics Strip -->
+          <div class="metrics-ribbon reveal-item" style="--delay: 0.34s">
+            <div class="metric-box">
+              <div class="metric-val"><span class="counter" data-target="316">0</span><small>L</small></div>
+              <div class="metric-lbl">904L级钢铁意志</div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-box">
+              <div class="metric-val">±<span class="counter" data-target="0" data-fixed="0.01">0.01</span><small>s</small></div>
+              <div class="metric-lbl">言行精准公信力</div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-box">
+              <div class="metric-val"><span class="counter" data-target="999">0</span><small>+</small></div>
+              <div class="metric-lbl">金陵儒雅气韵值</div>
+            </div>
+          </div>
+
+          <div class="hero-actions reveal-item" style="--delay: 0.44s">
+            <button class="btn-luxury-primary" data-goto="2">
+              <span>恭阅《劳力士定律》</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <button class="btn-luxury-ghost" id="copy-wechat-hero" data-wechat="KIKIandLeo201123">
+              <span class="wechat-icon">✦</span>
+              <span>结缘微信号：KIKIandLeo201123</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Grandmaster Dossier Card -->
+        <div class="dossier-wrapper reveal-item" style="--delay: 0.25s">
+          <div class="dossier-card tilt-card" id="master-dossier">
+            <div class="card-glare"></div>
+            <div class="dossier-bezel-ring"></div>
+
+            <div class="dossier-top">
+              <span class="dossier-serial">NO. DC-ROLEX-001</span>
+              <span class="dossier-cert">✦ SUPERLATIVE MASTER</span>
+            </div>
+
+            <div class="dossier-avatar-stage">
+              <div class="avatar-orbit">
+                <span class="orbit-tick"></span>
+              </div>
+              <div class="avatar-frame">
+                <img src="assets/avatar.png" alt="牟伯然（劳力士教授）头像" class="avatar-img" />
+              </div>
+              <div class="avatar-seal">宗师</div>
+            </div>
+
+            <div class="dossier-identity">
+              <h2 class="dossier-name">牟伯然</h2>
+              <p class="dossier-alias">尊号 · 劳力士教授 / 群昵称 <span>D.C ROLEX</span></p>
+            </div>
+
+            <div class="dossier-specs">
+              <div class="spec-row">
+                <span class="spec-key">封号定位</span>
+                <span class="spec-val gold-text">劳力士教授 · 格物致知导师</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">所在坐标</span>
+                <span class="spec-val">江苏 · 南京（钟灵毓秀之地）</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">群内尊称</span>
+                <span class="spec-val mono">D.C ROLEX</span>
+              </div>
+              <div class="spec-row clickable-spec" id="copy-wechat-card" data-wechat="KIKIandLeo201123" title="点击复制微信号">
+                <span class="spec-key">联络微信</span>
+                <span class="spec-val mono copyable">KIKIandLeo201123 <em class="copy-tag">点击复制</em></span>
+              </div>
+            </div>
+
+            <div class="dossier-footer">
+              <span class="swiss-made">JINLING MADE · ETERNAL PRESTIGE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 02: 格物 · 劳力士定律 ==================== -->
+    <section id="page-2" class="page-view" data-page-index="2" aria-label="第二页：劳力士定律">
+      <div class="page-container page-2-layout">
+        <div class="section-header">
+          <div class="eyebrow-badge">
+            <span>CHAPTER II · THE HOROLOGY OF CHARACTER</span>
+          </div>
+          <h2 class="section-title">何以封尊<span class="gold-shimmer">「劳力士教授」</span></h2>
+          <p class="section-subtitle">
+            世人爱表，爱其精密永动；众人敬牟公，敬其才华、定力、格局与品格皆如顶级时计，毫厘不差，历久弥新。
+          </p>
+        </div>
+
+        <div class="chronometer-showcase">
+          <!-- Left: Interactive Horology Dial & Crest -->
+          <div class="dial-panel tilt-card">
+            <div class="card-glare"></div>
+            <div class="interactive-dial" id="interactive-dial">
+              <div class="dial-outer-bezel"></div>
+              <div class="dial-emerald-ring"></div>
+              <div class="dial-center-crest">
+                <img src="assets/rolex-crest.png" alt="劳力士教授徽章" class="dial-crest-img" />
+              </div>
+              <div class="dial-needle" id="dial-needle"></div>
+            </div>
+
+            <div class="dial-readout">
+              <div class="readout-tag" id="readout-tag">CALIBRE · 01</div>
+              <h3 class="readout-title" id="readout-title">恒动之智 · 见微知著</h3>
+              <p class="readout-desc" id="readout-desc">
+                如劳力士恒动摆陀般永不枯竭的洞察力。凡群中疑难杂症、世事纷纭，教授一言既出，直指本质核心，令众人茅塞顿开。
+              </p>
+              <div class="readout-bar-wrap">
+                <div class="readout-bar-label">
+                  <span>宗师指数 · SUPERLATIVE INDEX</span>
+                  <span id="readout-score">100.0%</span>
+                </div>
+                <div class="readout-bar-track">
+                  <div class="readout-bar-fill" id="readout-bar" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 4 Interactive Virtue Pillars -->
+          <div class="pillars-grid">
+            <article class="pillar-card active tilt-card" data-pillar="0"
+              data-calibre="CALIBRE · 01"
+              data-title="恒动之智 · 见微知著"
+              data-desc="如劳力士恒动摆陀般永不枯竭的洞察力。凡群中疑难杂症、世事纷纭，教授一言既出，直指本质核心，令众人茅塞顿开。"
+              data-angle="0"
+              data-score="100.0%">
+              <div class="card-glare"></div>
+              <div class="pillar-header">
+                <span class="pillar-num">I</span>
+                <span class="pillar-badge">PERPETUAL WISDOM</span>
+              </div>
+              <h3>学富五车 · 教授风范</h3>
+              <p>头戴青云冠，手握如椽笔，既有文人墨客的诗书底蕴，又有洞察全局的理性锋芒，谈笑间自有宗师气象。</p>
+              <div class="pillar-foot">点击校准表盘维度 →</div>
+            </article>
+
+            <article class="pillar-card tilt-card" data-pillar="1"
+              data-calibre="CALIBRE · 02"
+              data-title="天文台级 · 言出必准"
+              data-desc="超越常规的可靠与笃定。如同经过严苛认证的超级天文台机芯，无论风云如何变幻，牟教授的判断与担当永远精准如初。"
+              data-angle="90"
+              data-score="99.98%">
+              <div class="card-glare"></div>
+              <div class="pillar-header">
+                <span class="pillar-num">II</span>
+                <span class="pillar-badge">CHRONOMETER PRECISION</span>
+              </div>
+              <h3>一诺千金 · 精准如钟</h3>
+              <p>凡所承诺，必有回响；凡所剖析，皆中肯綮。不疾不徐的节奏感，正是顶级强者独有的从容定力。</p>
+              <div class="pillar-foot">点击校准表盘维度 →</div>
+            </article>
+
+            <article class="pillar-card tilt-card" data-pillar="2"
+              data-calibre="CALIBRE · 03"
+              data-title="蚝式风骨 · 稳如磐石"
+              data-desc="源自江苏南京六朝古都的厚重积淀，兼具秦淮儒雅与紫金雄浑。在喧嚣尘世中自成一方清流，护佑身畔知交挚友。"
+              data-angle="180"
+              data-score="100.0%">
+              <div class="card-glare"></div>
+              <div class="pillar-header">
+                <span class="pillar-num">III</span>
+                <span class="pillar-badge">OYSTER INTEGRITY</span>
+              </div>
+              <h3>金陵气度 · 温润如玉</h3>
+              <p>既有「虎踞龙盘」的格局担当，又有「润物无声」的谦和待人。与教授同行，如沐春风，如获至宝。</p>
+              <div class="pillar-foot">点击校准表盘维度 →</div>
+            </article>
+
+            <article class="pillar-card tilt-card" data-pillar="3"
+              data-calibre="CALIBRE · 04"
+              data-title="绿金传奇 · 群中领袖"
+              data-desc="「D.C ROLEX」不仅是群昵称，更是整个社交圈的精神图腾——象征着高审美、高能量、高情商与无可复制的人格魅力。"
+              data-angle="270"
+              data-score="MAX · ∞">
+              <div class="card-glare"></div>
+              <div class="pillar-header">
+                <span class="pillar-num">IV</span>
+                <span class="pillar-badge">D.C ROLEX LEGACY</span>
+              </div>
+              <h3>传奇人脉 · 众望所归</h3>
+              <p>一句「D.C ROLEX」，群英尽折腰。既能高谈阔论指点江山，亦能幽默风趣点亮氛围，堪称社交场上的顶配灵魂。</p>
+              <div class="pillar-foot">点击校准表盘维度 →</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 03: 金陵雅颂 · 礼赞 ==================== -->
+    <section id="page-3" class="page-view" data-page-index="3" aria-label="第三页：金陵雅颂">
+      <div class="page-container page-3-layout">
+        <div class="section-header">
+          <div class="eyebrow-badge">
+            <span>CHAPTER III · THE ODE OF JINLING</span>
+          </div>
+          <h2 class="section-title">金陵雅颂 · <span class="gold-shimmer">敬献牟公伯然</span></h2>
+          <p class="section-subtitle">
+            一阕金字长赋，一印传世朱砂。谨以此页，献给永远优雅、永远精准、永远闪耀的劳力士教授。
+          </p>
+        </div>
+
+        <div class="tribute-split">
+          <!-- Left: Grand Literary Ode Scroll -->
+          <div class="ode-scroll tilt-card">
+            <div class="card-glare"></div>
+            <div class="scroll-ornament top">❖ 《金陵劳力士教授赞》 ❖</div>
+
+            <div class="ode-verses">
+              <p class="ode-line">钟山苍苍，扬子泱泱；金陵佳地，诞此栋梁。</p>
+              <p class="ode-line">姓牟名伯然，群尊 <span class="gold-inline">D.C ROLEX</span> 芳名扬。</p>
+              <p class="ode-line">观其貌，冠带儒雅若宋明之名士；察其神，眸含星海似古今之智囊。</p>
+              <p class="ode-line">执笔则墨落惊风雨，论道则言出定乾坤。</p>
+              <p class="ode-line">有瑞士表匠之严谨，毫厘不爽；具江南才子之风流，气度轩昂。</p>
+              <p class="ode-line">绿水青山为底色，鎏金岁月作华章——</p>
+              <p class="ode-line highlight-verse">世人只知劳力士贵在恒动，殊不知，牟教授本身便是时光最美的典藏！</p>
+            </div>
+
+            <div class="ode-signature-row">
+              <div class="sig-meta">
+                <span>落款：江南慕贤者敬撰</span>
+                <span class="mono">WECHAT · KIKIandLeo201123</span>
+              </div>
+              <div class="vermilion-seal" id="vermilion-seal" title="点击加盖御印">
+                <span>劳力士</span>
+                <span>教授印</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Tribute Wall & Salute Engine -->
+          <div class="salute-panel">
+            <!-- Salute Action Card -->
+            <div class="salute-engine-card tilt-card">
+              <div class="card-glare"></div>
+              <div class="salute-header">
+                <div>
+                  <span class="salute-kicker">GRAND SALUTE · 殿堂致敬</span>
+                  <h3>为牟伯然教授鸣钟献礼</h3>
+                </div>
+                <div class="salute-counter-box">
+                  <span class="salute-num" id="salute-count">1,888</span>
+                  <span class="salute-unit">次尊崇致敬</span>
+                </div>
+              </div>
+
+              <button class="btn-bell-salute" id="btn-salute">
+                <span class="bell-ring-effect"></span>
+                <span class="bell-icon">♛</span>
+                <span class="bell-text">敬献尊崇 · 鸣响金陵天文台之钟</span>
+              </button>
+
+              <p class="salute-hint" id="salute-feedback">点击上方金钟，为「劳力士教授」献上至高礼赞与金粉祝祷</p>
+            </div>
+
+            <!-- Live Praise Wall + Custom Tribute Input -->
+            <div class="testimonials-card">
+              <div class="testimonials-head">
+                <h4>名士献辞 · HALL OF ACCLAIM</h4>
+                <span class="badge-live">● 实时典藏</span>
+              </div>
+
+              <div class="testimonials-list" id="testimonials-list">
+                <div class="tribute-item">
+                  <div class="tribute-quote">“与牟教授一席话，胜读十年书！不仅学识渊博，格局更是如绿金迪通拿般稀世难求。”</div>
+                  <div class="tribute-author">—— 金陵同道 · 紫金山麓</div>
+                </div>
+                <div class="tribute-item">
+                  <div class="tribute-quote">“群里有 D.C ROLEX 在，主心骨就在！冷静、睿智、有品位，不愧是行走的劳力士教授！”</div>
+                  <div class="tribute-author">—— 群贤代表 · 秦淮雅集</div>
+                </div>
+              </div>
+
+              <form class="tribute-form" id="tribute-form">
+                <input
+                  type="text"
+                  id="tribute-input"
+                  maxlength="80"
+                  placeholder="写下一句对牟伯然教授的赞美（回车献辞）..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-submit-tribute">献辞</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Floating 3-Page Navigation Dock -->
+  <footer class="bottom-dock">
+    <button class="dock-btn" id="prev-page-btn" aria-label="上一页">
+      <span>←</span>
+      <span class="dock-btn-text">上一页</span>
+    </button>
+
+    <div class="dock-progress">
+      <div class="dock-dots">
+        <button class="dock-dot active" data-page="1" aria-label="第1页"></button>
+        <button class="dock-dot" data-page="2" aria-label="第2页"></button>
+        <button class="dock-dot" data-page="3" aria-label="第3页"></button>
+      </div>
+      <span class="dock-counter" id="page-counter">PAGE 01 / 03</span>
+    </div>
+
+    <button class="dock-btn" id="next-page-btn" aria-label="下一页">
+      <span class="dock-btn-text">下一页</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
